@@ -78,7 +78,7 @@ struct Pair<type T1, type T2>
 Pair<i32, i32> pair1;
 
 struct { i32 first; i32 second; } pair2; 
-/* pair1 and pair 2 share the same fields. */
+/* pair1 and pair 2 are exactly of the same structure. */
 Pair<c8, i32> pair3;
 ```
 
