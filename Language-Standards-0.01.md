@@ -9,7 +9,7 @@ Because of v0.01, the number of basic types is limited to a minimized 2.
 
 We will use some denotation to formalize expression of syntaxes:
 1) `[something]` means this syntax component specified by `something` is optional and can be omitted.
-2) `<something>` means there is not literally a "<something>" but a component that should be replaced with
+2) `<something>` means there is not literally a `"<something>"` but a component that should be replaced with
 the syntax component specified by `something`.
 3) `[something]...` means this component should be repeated zero or arbitrary times.
 4) `<something>...` means this component should be repeated one or arbitrary times. If there is a comma to split the components, the last comma is not allowed. 
