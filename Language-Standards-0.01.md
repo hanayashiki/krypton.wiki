@@ -224,5 +224,59 @@ struct A
 };
 ```
 
+## Expression
 
+First we see some examples.
 
+```
+i32 a : 1;
+i32 b : a + 1;
+i32 c : 
+{
+    i32 u = 1;
+    u + 1
+}; // Same as b;
+
+(i32 n) -> i32 Factorial : 
+{
+    if (n == 1) else n * Factorial(n - 1);
+};  // Declare a function to compute factorial
+
+(i32 n) -> i32 Fibo :
+{
+     if (n <= 1) 1
+     else 
+     {
+         i32 last_but_one : Fibo(n-1), last : Fibo(n);
+         Fibo(n-1) + Fibo(n)
+     }
+};
+
+((T) -> R f, T arg) -> Cell lazy<type T, type R> :
+{
+    struct Cell { (T) -> R function ; T arg ; () -> R Evaluate : this.arg; } cell : { f, arg };
+    cell
+}; 
+```
+
+The top structure of _expression_ is
+
+```
+<expression> -> 
+    <simple_expression> |
+    {
+        [declaration]...|
+        <simple_expression>
+    }
+``` 
+_evaluate_ an _expression_ has two versions.
+If we _evaluate_ a `<simple_expression>`, we simply replace the value it depends on with current value, and this value probably be passed to whoever needs it.
+If we _evaluate_ a brace-quoted `<expression>`, we _evaluate_ each `<declaration>`, which means we will initialize those values one by one, and then we _evaluate_ `<simple_expression>`, and this value will be passed to the upper one.
+
+### Scope
+
+### Operators
+
+### Function call
+
+### Function overload resolution
