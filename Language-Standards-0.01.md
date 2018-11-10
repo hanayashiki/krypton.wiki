@@ -252,10 +252,9 @@ i32 c :
      }
 };
 
-((T) -> R f, T arg) -> Cell lazy<type T, type R> :
+((T) -> R f, T arg) -> (() -> R) lazy<type T, type R> :
 {
-    struct Cell { (T) -> R function ; T arg ; () -> R Evaluate : this.arg; } cell : { f, arg };
-    cell
+    () -> R : f(arg)
 }; 
 ```
 
