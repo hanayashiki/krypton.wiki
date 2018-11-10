@@ -269,7 +269,7 @@ The top structure of _expression_ is
         <simple_expression>
     }
 ``` 
-_evaluate_ an _expression_ has two versions.
+_Evaluating_ an _expression_ has two versions.
 If we _evaluate_ a `<simple_expression>`, we simply replace the value it depends on with current value, and this value probably be passed to whoever needs it.
 If we _evaluate_ a brace-quoted `<expression>`, we _evaluate_ each `<declaration>`, which means we will initialize those values one by one, and then we _evaluate_ `<simple_expression>`, and this value will be passed to the upper one.
 
