@@ -239,7 +239,7 @@ i32 c :
 
 (i32 n) -> i32 Factorial : 
 {
-    if (n == 1) else n * Factorial(n - 1);
+    if (n == 1) else n * Factorial(n - 1)
 };  // Declare a function to compute factorial
 
 (i32 n) -> i32 Fibo :
